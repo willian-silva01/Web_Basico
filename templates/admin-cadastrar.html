@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin-Cadastrar</title>
+</head>
+<body>
+    
+    <div>
+    <label>Nome</label>
+    <input type="text" id="nome">
+    <br>
+    <br>
+    <label>Matricula</label>
+    <input type="text" id="matricula">
+     <br>   
+    <br>
+    <label>Senha</label>
+    <input type="text" id="senha">
+    <br>
+    <br>
+    <label>Acesso</label>
+    <select id="acesso">
+        <option value="admin">Admin</option>
+        <option value="comum">Comum</option>
+
+    </select>
+    <br>
+    <br>
+    <input type="submit">
+
+    <div id="mensagem"></div>
+    </div>
+    <hr>
+    <a href="{{ url_for('admin_usuarios')}}">Mostrar usuáios</a>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function(){
+            document.querySelector("input[type='submit']").addEventListener('click', ()=>{
+                event.preventDefault();
+
+                const nome = document.getElementById("nome").value;
+                const senha = document.getElementById("senha").value;
+                const matricula = document.getElementById("matricula").value;
+                const acesso = document.getElementById("acesso").value;
+                const mensagem = document.getElementById("mensagem");
+
+                const data = {
+                    "nome": nome,
+                    "matricula": matricula,
+                    "senha": senha,
+                    "acesso": acesso
+                }
+
+                fetch('/admin/criar-usuario', {
+                    method: "POST",
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                }).then(Response => {
+                    return Response.json();
+                }).then(data => {
+                    mensagem.textContent = data.message;
+                }).catch(error => {
+                    mensagem.textContent = error.message || "Erro ao cadastrar o usuário!";
+
+                })
+
+            })
+
+
+
+        })
+
+    </script>
+
+</body>
+</html>
