@@ -1,41 +1,185 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Listar Usuários</title>
+    <style>
+        /* Define variáveis de cor para fácil customização */
+        :root {
+            --cor-primaria: #007bff;
+            --cor-primaria-hover: #0056b3;
+            --cor-fundo: #f4f7f6;
+            --cor-container: #ffffff;
+            --cor-texto: #333;
+            --cor-borda: #dee2e6;
+            --sombra: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Estilo geral do corpo da página */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        /* Container principal para centralizar e dar um efeito de "card" */
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background-color: var(--cor-container);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--sombra);
+        }
+
+        /* Título da página */
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--cor-primaria);
+            font-size: 2rem;
+        }
+
+        /* Estilização da tabela */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            /* Remove o espaçamento entre as bordas */
+            margin-bottom: 20px;
+        }
+
+        /* Estilo do cabeçalho da tabela */
+        thead th {
+            background-color: var(--cor-primaria);
+            color: var(--cor-container);
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85em;
+        }
+
+        /* Estilo das células e do corpo da tabela */
+        tbody td {
+            padding: 15px;
+            border-bottom: 1px solid var(--cor-borda);
+        }
+
+        /* Efeito de hover nas linhas da tabela para melhor usabilidade */
+        tbody tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        /* Remove a borda da última linha */
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Estilização dos links e botões */
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        a {
+            color: var(--cor-primaria);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--cor-primaria-hover);
+            text-decoration: underline;
+        }
+
+        /* Classe para botões */
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+            color: var(--cor-container);
+            background-color: var(--cor-primaria);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--cor-primaria-hover);
+            text-decoration: none;
+            color: var(--cor-container);
+        }
+    </style>
 </head>
 
 <body>
 
-    <table border="1">
-        <thead>
+    <div class="container">
+        <h2>Lista de Usuários</h2>
 
-            <tr>
-                <th>Nome</th>
-                <th>Matricula</th>
-                <th>Senha</th>
-                <th>Acesso</th>
-            </tr>
-        </thead>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Matrícula</th>
+                    <th>Senha</th>
+                    <th>Acesso</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
             <tbody>
                 {% for usuario in usuarios %}
                 <tr>
-                
                     <td>{{ usuario.nome }}</td>
                     <td>{{ usuario.matricula }}</td>
                     <td>{{ usuario.senha }}</td>
-                    <td>{{ usuario.acesso }}</td>
+                    <td>{{ usuario.acesso.value }}</td>
+                    <td>
+                        
+                        <form action="{{ url_for('editar', matricula=usuario.matricula) }}" method="GET"
+                            style="display:inline;">
+                            <button type="submit"
+                                style="background:none; border:none; color:blue; text-decoration:underline; cursor:pointer;">
+                                Editar
+                            </button>
+                        </form>
 
+                        <form action="{{ url_for('deletar_usuario', matricula=usuario.matricula) }}" method="POST"
+                            style="display:inline;">
+                            <button type="submit"
+                                onclick="return confirm('Tem certeza que deseja excluir este usuário?');"
+                                style="background:none; border:none; color:red; text-decoration:underline; cursor:pointer;">
+                                Deletar
+                            </button>
+                        </form>
+                    
+                    </form>
+                    </td>
                 </tr>
                 {% endfor %}
+
+
             </tbody>
+        </table>
 
-    </table>
-
-        <hr>
-        <a href="{{ url_for('admin_cadastrar')}}">Cadastrar</a>
+        <div class="actions">
+            <a href="{{ url_for('admin_cadastrar')}}" class="btn">Cadastrar Novo Usuário</a>
+        </div>
+    </div>
 
 </body>
 

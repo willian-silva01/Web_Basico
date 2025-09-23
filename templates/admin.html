@@ -1,17 +1,91 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Painel Administrativo</title>
+    <style>
+        /* Paleta de cores padrão do projeto */
+        :root {
+            --cor-primaria: #007bff;
+            --cor-primaria-hover: #0056b3;
+            --cor-fundo: #f4f7f6;
+            --cor-container: #ffffff;
+            --cor-texto: #333;
+            --cor-borda: #dee2e6;
+            --sombra: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Estilo geral do corpo da página */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        /* Container principal para o menu */
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background-color: var(--cor-container);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: var(--sombra);
+            text-align: center; /* Centraliza todo o conteúdo */
+        }
+
+        /* Título da página */
+        h1 {
+            margin-bottom: 30px;
+            color: var(--cor-texto);
+            font-size: 1.8rem;
+            font-weight: 500;
+        }
+
+        /* Contêiner para os botões de navegação */
+        .nav-links {
+            display: flex;
+            flex-direction: column; /* Organiza os botões em uma coluna */
+            gap: 15px; /* Espaçamento entre os botões */
+        }
+
+        /* Classe para botões (reutilizada) */
+        .btn {
+            display: block; /* Faz o link ocupar a largura toda */
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: center;
+            color: var(--cor-container);
+            background-color: var(--cor-primaria);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--cor-primaria-hover);
+        }
+    </style>
 </head>
 <body>
     
-    <div>
+    <div class="container">
         <h1>O que você deseja fazer?</h1>
-        <a href="{{ url_for('admin_cadastrar')}}">Cadastrar</a>
-        <a href="{{ url_for('admin_usuarios')}}">Mostrar usuáios</a>
-
+        
+        <div class="nav-links">
+            <a href="{{ url_for('admin_cadastrar')}}" class="btn">Cadastrar Novo Usuário</a>
+            <a href="{{ url_for('admin_usuarios')}}" class="btn">Mostrar Todos os Usuários</a>
+        </div>
     </div>
 
 </body>

@@ -1,27 +1,134 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Login</title>
+    <style>
+        /* Paleta de cores padrão do projeto */
+        :root {
+            --cor-primaria: #007bff;
+            --cor-primaria-hover: #0056b3;
+            --cor-fundo: #f4f7f6;
+            --cor-container: #ffffff;
+            --cor-texto: #333;
+            --cor-borda: #dee2e6;
+            --cor-erro: #dc3545;
+            --sombra: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Estilo geral do corpo da página */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        /* Container principal para o formulário de login */
+        .container {
+            width: 100%;
+            max-width: 400px; /* Tamanho ideal para formulários de login */
+            background-color: var(--cor-container);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: var(--sombra);
+        }
+
+        /* Título da página */
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--cor-primaria);
+            font-size: 2rem;
+        }
+
+        /* Agrupador para cada campo do formulário */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        /* Estilo das labels */
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        /* Estilo geral para inputs */
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--cor-borda);
+            border-radius: 5px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        /* Efeito de foco para os campos do formulário */
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: var(--cor-primaria);
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+        }
+
+        /* Classe para botões */
+        .btn {
+            width: 100%;
+            display: inline-block;
+            padding: 12px 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: center;
+            color: var(--cor-container);
+            background-color: var(--cor-primaria);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--cor-primaria-hover);
+        }
+
+        /* Estilo para a área de mensagens de feedback */
+        #mensagem {
+            text-align: center;
+            margin-top: 20px;
+            font-weight: 500;
+            color: var(--cor-erro); /* Cor padrão para erros */
+        }
+    </style>
 </head>
 <body>
 
-    <div>
-
-        <label>Matricula</label>
-        <input type="text" id="matricula">
-        <br>
-        <br>
-        <label>Senha</label>
-        <input type="text" id="senha">
-        <br>
-        <br>
-        <input type="submit" value="Enviar">
-    
-        <hr>
-        <div id="mensagem"></div>
-    
+    <div class="container">
+        <h2>Login</h2>
+        <form>
+            <div class="form-group">
+                <label for="matricula">Matrícula</label>
+                <input type="text" id="matricula" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" required> </div>
+            
+            <input type="submit" value="Entrar" class="btn">
+        
+            <div id="mensagem"></div>
+        </form>
     </div>
 
     <script>
@@ -31,8 +138,7 @@
 
                 const matricula = document.getElementById("matricula").value;
                 const senha = document.getElementById("senha").value;
-                const mensagem = document.getElementById("matricula").value;
-
+                const mensagem = document.getElementById("mensagem");
 
                 const data = {
                     matricula: matricula,
@@ -45,24 +151,25 @@
                         'Content-Type': 'application/json'
                     },
                     body:JSON.stringify(data)
-                }).then(Response =>{
-                    return Response.json();
-
-                }).then(data=>{
-                    console.log(data);
-
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        // Se a resposta não for bem-sucedida, tenta extrair a mensagem de erro do corpo
+                        return response.json().then(err => { throw new Error(err.message || 'Credenciais inválidas') });
+                    }
+                    return response.json();
+                })
+                .then(data =>{
                     if(data.redirect){
                         window.location.href = data.redirect;
-                    }else{
-                        mensagem.innerText = data.redirect;
+                    } else {
+                        mensagem.textContent = data.message || "Login inválido";
                     }
-                }).catch(error => {
-                    mensagem.textContent = error.message || 'Tivemos um problema ao fazer login!';
-
                 })
-                
+                .catch(error => {
+                    mensagem.textContent = error.message || 'Tivemos um problema ao fazer login!';
+                })
             })
-                
         })
     </script>
 </body>
